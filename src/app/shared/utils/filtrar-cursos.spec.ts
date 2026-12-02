@@ -16,7 +16,6 @@ describe('filtrarCursos', () => {
   });
 
   it('encontra pela área', () => {
-    // TODO 3 (parte A): escreva o teste da busca pela ÁREA ("front" encontra só o curso de Angular)
     expect(filtrarCursos(CURSOS_FALSOS, 'front')).toEqual([ANGULAR]);
   });
 

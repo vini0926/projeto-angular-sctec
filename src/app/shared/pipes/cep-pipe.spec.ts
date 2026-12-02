@@ -9,25 +9,15 @@ describe('CepPipe', () => {
   });
 
   it('devolve texto vazio quando não há CEP', () => {
-    // TODO 2 (parte A - VERMELHO): descreva o comportamento que o pipe PRECISA ter
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-    //   expect(pipe.transform('')).toBe('');
-    //   expect(pipe.transform(null)).toBe('');
     expect(pipe.transform('')).toBe('');
     expect(pipe.transform(null)).toBe('');
   });
 
   it('não inventa traço em um CEP incompleto', () => {
-    // TODO 2 (parte A - VERMELHO): descreva o comportamento que o pipe PRECISA ter
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-    //   expect(pipe.transform('8801')).toBe('8801');
     expect(pipe.transform('8801')).toBe('8801');
   });
 
   it('não duplica o traço de um CEP já formatado', () => {
-    // TODO 2 (parte A - VERMELHO): descreva o comportamento que o pipe PRECISA ter
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-    //   expect(pipe.transform('88010-000')).toBe('88010-000');
     expect(pipe.transform('88010-000')).toBe('88010-000');
   });
 });

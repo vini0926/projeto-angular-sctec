@@ -16,8 +16,25 @@
     <button mat-stroked-button type="button" (click)="tentarNovamente()">Tentar novamente</button>
   </div>
 } @else {
+  <!-- TODO 6 (parte B - BUSCA): escreva o campo e o contador ACIMA da lista:
+    <mat-form-field appearance="outline" class="busca">
+      <mat-label>Buscar curso por nome ou área</mat-label>
+      <input matInput type="search" #campo (input)="buscar(campo.value)" />
+      <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+    </mat-form-field>
+    <p class="resultado" role="status">{{ cursosFiltrados().length }} de {{ cursos().length }} cursos</p>
+    Depois, no @for, troque cursos() por cursosFiltrados().
+    Rode os testes e LEIA o novo erro (NG02953). Para corrigir, troque:
+      [priority]="$first"   por   [priority]="curso.id === cursos()[0].id"  -->
+
+    <mat-form-field appearance="outline" class="busca">
+      <mat-label>Buscar curso por nome ou área</mat-label>
+      <input matInput type="search" #campo (input)="buscar(campo.value)"/>
+      <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+    </mat-form-field>
+    <p class="resultado" role="status">{{ cursosFiltrados().length }} de {{ cursos().length }} cursos</p>
   <div class="lista">
-    @for (curso of cursos(); track curso.id) {
+    @for (curso of cursosFiltrados(); track curso.id) {
       <mat-card appearance="outlined" class="curso" [class.inscrito]="inscritosSet().has(curso.id)">
         
             <img
@@ -25,7 +42,7 @@
               [ngSrc]="curso.imagem"
               width="800"
               height="450"
-              [priority]="$first"
+              [priority]="curso.id === cursos()[0].id"
               [alt]="'Capa do curso ' + curso.nome"
             />
        

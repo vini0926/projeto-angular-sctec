@@ -18,23 +18,14 @@ describe('tokenExpirado', () => {
   afterEach(() => jasmine.clock().uninstall());
 
   it('token com validade no futuro NÃO está expirado', () => {
-    // TODO 6: use criarToken() e o relógio parado
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-    //   expect(tokenExpirado(criarToken(agoraEmSegundos + 60))).toBeFalse();
     expect(tokenExpirado(criarToken(agoraEmSegundos + 60))).toBeFalse();
   });
 
   it('token com validade no passado está expirado', () => {
-    // TODO 6: use criarToken() e o relógio parado
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-    //   expect(tokenExpirado(criarToken(agoraEmSegundos - 60))).toBeTrue();
     expect(tokenExpirado(criarToken(agoraEmSegundos - 60))).toBeTrue();
   });
 
   it('texto que não é um JWT é tratado como expirado', () => {
-    // TODO 6: use criarToken() e o relógio parado
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-    //   expect(tokenExpirado('isto-nao-e-um-token')).toBeTrue();
     expect(tokenExpirado('isto-nao-e-um-token')).toBeTrue();
   });
 });
