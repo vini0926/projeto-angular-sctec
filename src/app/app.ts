@@ -11,4 +11,14 @@ import { Header } from '@core/layout/header/header';
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App {}
+// TODO 1 (parte B): coloque este método dentro da classe App:
+//   irParaConteudo(evento: Event, conteudo: HTMLElement): void {
+//     evento.preventDefault();
+//     conteudo.focus();
+//   }
+export class App {
+  irParaConteudo(evento: Event, conteudo: HTMLElement): void {
+    evento.preventDefault();
+    conteudo.focus();
+  }
+}

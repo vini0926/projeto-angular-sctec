@@ -9,6 +9,9 @@ import { Component, input } from '@angular/core';
   styleUrl: './page-header.scss',
 })
 export class PageHeader {
+  // TODO 2 (parte A - UM <h1> POR PÁGINA): acrescente
+  //   principal = input(true); // true = título principal (<h1>)
+  principal = input(true)
   titulo = input.required<string>(); // obrigatório: <app-page-header titulo="Contato" />
   subtitulo = input(''); // opcional
   tag = input(''); // opcional: etiqueta no canto
